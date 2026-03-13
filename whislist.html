@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script defer="" src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.min.js"></script>
+<script id="tailwind-config">        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8B5A3E",
+                        "accent-gold": "#C8A27C",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#1e1814",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 2px solid #8B5A3E;
+            color: #8B5A3E;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col" x-data="{ activeTab: 'wishlist' }">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-4">
+<div class="max-w-md mx-auto flex items-center justify-between">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-serif text-2xl text-primary font-bold">Antique Heritage</h1>
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+</div>
+</header>
+<!-- Tabs Navigation -->
+<nav class="bg-background-light dark:bg-background-dark border-b border-primary/10">
+<div class="max-w-md mx-auto flex">
+<button :class="activeTab === 'wishlist' ? 'active-tab' : 'text-slate-400'" @click="activeTab = 'wishlist'" class="flex-1 py-4 text-sm font-semibold tracking-wider uppercase transition-all">
+                Wishlist
+            </button>
+<button :class="activeTab === 'categories' ? 'active-tab' : 'text-slate-400'" @click="activeTab = 'categories'" class="flex-1 py-4 text-sm font-semibold tracking-wider uppercase transition-all">
+                Categories
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 max-w-md mx-auto w-full p-4 pb-24">
+<!-- Wishlist Content -->
+<div class="grid grid-cols-2 gap-4" x-show="activeTab === 'wishlist'">
+<!-- Product Card 1 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border border-primary/5">
+<div class="aspect-[4/5] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Ornate Victorian porcelain vase with gold trim" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAH5u81WyJLURDaUqwJBQ_IlI2VmisWx52SIzkVcaAWyjrNGSwVFXlfgDGSO1Q0FPK1mj3Fk5WoEm_95HmJAMlTVVu4YdQ6O46VkBrkRY04Kx6qHoHjETm-61v-i-E8urAQEWP9XWSMIJqs2f_DalDg7IJqJ6b0rSwOyFouxj5-iBgI_-BFm65jVt7i3NQ7qAY2cI0zoxmq0ii9PFbsbv-4dFC1Uorz3zpSXg_lq-GayJ7iF1hO6J4JTvezuGsPbhha9CS5JZTGQ5K"/>
+<div class="absolute top-2 left-2 bg-accent-gold text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">
+                        Rare Antique
+                    </div>
+<button class="absolute top-2 right-2 p-1.5 bg-white/90 dark:bg-background-dark/90 rounded-full text-primary shadow-sm">
+<span class="material-symbols-outlined text-lg leading-none" style="font-variation-settings: 'FILL' 1">heart_check</span>
+</button>
+</div>
+<div class="p-3">
+<p class="text-xs text-primary/60 font-medium uppercase mb-1">Ceramics</p>
+<h3 class="font-serif text-base leading-tight mb-2 line-clamp-1">Victorian Royal Vase</h3>
+<p class="text-primary font-bold">$1,250</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border border-primary/5">
+<div class="aspect-[4/5] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Antique solid oak wooden desk with drawers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIM3ShIEEp5qW3SqREwgUnX5YcC4u47AGCfhfbDxXNXnN2ANvc4LVcBIxXQK6k_IhIgmA-3sh8B5GOULMDRWWbUObse_RZ09tMymsvw7gwB80wncH6cR6dxKnVUeMDJEImGkO53DAPOgttAYwm6zM6Pk_v9mkiGYTuPNEXaXBNT3r9PbTrX-5mh33rTmmafbiV7zpBeEVhXEExlrV6njAQAfMKhUKjcfKjNk6HYYzWJ9EmgvkjXsGB78xcTIqWztiYzMw9ga0FshbS"/>
+<div class="absolute top-2 left-2 bg-accent-gold text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">
+                        Rare Antique
+                    </div>
+<button class="absolute top-2 right-2 p-1.5 bg-white/90 dark:bg-background-dark/90 rounded-full text-primary shadow-sm">
+<span class="material-symbols-outlined text-lg leading-none" style="font-variation-settings: 'FILL' 1">heart_check</span>
+</button>
+</div>
+<div class="p-3">
+<p class="text-xs text-primary/60 font-medium uppercase mb-1">Furniture</p>
+<h3 class="font-serif text-base leading-tight mb-2 line-clamp-1">18th Century Oak Desk</h3>
+<p class="text-primary font-bold">$4,800</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border border-primary/5">
+<div class="aspect-[4/5] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Vintage brass pocket watch with visible gears" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjq4uM-drTyY9f1yWfKbVa4IMiUq5lsU21OYGIGtc_lAXCDYkdausHMxmmEqXTk9ApnIAH7Oe7qmhr7rG1YBfT5WeFQeU4xObcewu7sKtCFwsWDNL6xX4VCxBxZPINIdGopSLfZnsJW2IFZ__9cUvSABzNAUe4m-x2-UhBI11D2Uyj-aXLtaJw5kHxRsC5UsVXNgVEF3a1qcsRE8b9cyZwpIQ9gQWp6pF-MVPh4r6g8BkjvYdxT9PZdk32FY19aiQTBApFLRkyf7zV"/>
+<div class="absolute top-2 left-2 bg-accent-gold text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">
+                        Rare Antique
+                    </div>
+<button class="absolute top-2 right-2 p-1.5 bg-white/90 dark:bg-background-dark/90 rounded-full text-primary shadow-sm">
+<span class="material-symbols-outlined text-lg leading-none" style="font-variation-settings: 'FILL' 1">heart_check</span>
+</button>
+</div>
+<div class="p-3">
+<p class="text-xs text-primary/60 font-medium uppercase mb-1">Timepieces</p>
+<h3 class="font-serif text-base leading-tight mb-2 line-clamp-1">Edwardian Pocket Watch</h3>
+<p class="text-primary font-bold">$950</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group relative bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border border-primary/5">
+<div class="aspect-[4/5] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Ornate golden frame mirror with classical carvings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdYbyJIYktzodlyp5i02EWdIOJRYnHztmLDgdJ0hmuiMPcd_33aM9QYKUFy2mXDf6RIs-D9lZqO5BuUyyozkfHM-MD3CQAVwxCARBDZFzje0dqD7-SvV2GqPbgImFuCp2okChjoL0txj5XGx7cQPjaouOEiWiY_KYHXiZsGplMajiWcfLKgq4WIOE9VMnWZuqFek486U1XegFvhti4kyV2s-qpz6xwIuVCa86SgDPinCfK5luVwkOnocA_3SIQeLe92aT-IUE_oB_f"/>
+<div class="absolute top-2 left-2 bg-accent-gold text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">
+                        Rare Antique
+                    </div>
+<button class="absolute top-2 right-2 p-1.5 bg-white/90 dark:bg-background-dark/90 rounded-full text-primary shadow-sm">
+<span class="material-symbols-outlined text-lg leading-none" style="font-variation-settings: 'FILL' 1">heart_check</span>
+</button>
+</div>
+<div class="p-3">
+<p class="text-xs text-primary/60 font-medium uppercase mb-1">Decor</p>
+<h3 class="font-serif text-base leading-tight mb-2 line-clamp-1">Gilded Baroque Mirror</h3>
+<p class="text-primary font-bold">$2,100</p>
+</div>
+</div>
+</div>
+<!-- Categories Content -->
+<div class="grid grid-cols-1 gap-3" x-show="activeTab === 'categories'">
+<div class="relative h-28 rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Classic wooden armoire and luxury chairs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAonVA4jQ76j86ITY-n7fChu0ODHPkePp7Y5XzS9R4TxoloRR_H31PQimt4d0i5jrkha2m-yqV4WRkkz73osK4-JNzIBEfTQ1vzFzFrkN1Tp46V79CJfvB5D6tXtO7QRdNkMhFEYmci1TsWvddzlj8fty68P_1AulskXaBKIhogW53OoV7De7Bo37pzleu70UeyTtwBsU80V7MYowQs-chmQ48TexK8ozWhZinnK1Qds2CX-2vK0KoEBEZko1mwOveLnZCuiJlFF2Rd"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center px-6">
+<div>
+<h3 class="text-white font-serif text-xl">Fine Furniture</h3>
+<p class="text-white/70 text-sm">124 Items</p>
+</div>
+</div>
+</div>
+<div class="relative h-28 rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of antique jewelry and gems" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4ys8LmmyV48BFITV7QkKP3u06-GbI37UE5MpLLZPQtO7X7tOGyYT7uUbhgRsmBRwAgf8iKWXBO1QPMvx5DMXdphGUfU7jgZ1A9UnM7xXFVysriYQIhBPahF4Hv8R_Z3ekXlX4k5ZcV9QU39Xe3ueHlv651vl284IMabVwxnrDdp1R2L-t2y18Jmo0Kv7YYhkvyi6AP58HbK1wBXU7R2wOUM217Dd8PL5f3q1Lwt9Wk_6Y2zkzbSu5e4fjxYUBWrjczwfcArg8DDzN"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center px-6">
+<div>
+<h3 class="text-white font-serif text-xl">Estate Jewelry</h3>
+<p class="text-white/70 text-sm">86 Items</p>
+</div>
+</div>
+</div>
+<div class="relative h-28 rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Classical oil paintings in wooden frames" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyLP--y-SAFxfzzcm5-wv6_hKbDpEz0CRRcYGvWMU5WpvAIHDuzZCd7Lsrr_RgSoElE01tnV1gnnWMIAfNyD92RLXiYqG4ccddjyfMWC5f1LCaxUdtnkc4TifnQuLQGZvFchEDM4sDDeD4QXpRbz2pJW8YkWHYj4ZQzkH5HsDnzYNDcidPfY-Aq4YJLhSYbKPs8ukjR8M_F_ZOOnpZS0soTPui2LrAjA1bDbK5sUiuu1M-1XSff9RC1ylT8GrJCENhcQ8Ev8YtZ9jK"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center px-6">
+<div>
+<h3 class="text-white font-serif text-xl">Fine Arts</h3>
+<p class="text-white/70 text-sm">52 Items</p>
+</div>
+</div>
+</div>
+<div class="relative h-28 rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Old library with leather bound books" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATGpIYT3ovhk_DFLQqf931atIGa6E1ZxjKcA5cLX6QcGtV5u2hMoGMGYJji9PDfR99sJdXjXWndP4_G01_G7oSPGzf0KayT_01c9kEIMCYfB79g2teAX8pka6dX2h0Z_HCBMDvZkjjmOUwE7HZjnGiG5xmof8bf4SlkIqvOLVGQs0AeyQ2US3mLCLw89ZQ4U_-TQ3g8T4Mq_wfpZ7vZZYITUNVAxCixN1dhseXAisNAHaSzP6wWVRSwP1aPoXke0PTnxQ2-bl2ICFG"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center px-6">
+<div>
+<h3 class="text-white font-serif text-xl">Rare Books</h3>
+<p class="text-white/70 text-sm">215 Items</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<footer class="fixed bottom-0 w-full bg-white dark:bg-slate-900 border-t border-primary/10 px-4 pb-6 pt-2 z-50">
+<div class="max-w-md mx-auto flex justify-between">
+<a class="flex flex-col items-center gap-1 text-slate-400 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">home</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Home</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">favorite</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Wishlist</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">storefront</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Shop</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">person</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Profile</p>
+</a>
+</div>
+</footer>
+</body></html>

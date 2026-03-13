@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Antique Heritage - Kursi Ukir Jepara 1890</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script defer="" src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8B5A3E",
+                        "accent": "#c8a27c",
+                        "background-light": "#f7f3ef",
+                        "background-dark": "#1e1814",
+                        "gold": "#d4af37",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<!-- Top App Bar -->
+<nav class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-3 border-b border-primary/10">
+<button class="text-primary p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-primary text-lg font-serif font-bold leading-tight flex-1 text-center">Antique Heritage</h2>
+<div class="flex gap-2">
+<button class="text-primary p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="text-primary p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-screen-md mx-auto">
+<!-- Image Slider Section -->
+<div class="relative group" x-data="{ activeSlide: 1, totalSlides: 3 }">
+<div class="aspect-[4/5] overflow-hidden bg-primary/5">
+<img class="w-full h-full object-cover" data-alt="Close up of ornate Jepara wood carvings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZluE-VGDxy69IU7ip900nLpEmhduH1zcw_eMpENJCULBD0OM_0oPHXgpnycnJVx5sy_3-_4E9KuGs26vqe5n10JWnadzrIj8H9gymTJUb5jSH0D58QVDfJeXfvzN6y1LZMHCnysADX9T1Wfh9XUzDOQWfsufZ0Fp4pG32j7iQK3Rl3lgkdrQmqpURtlr2HEL4xLA9WSkMHp66FkJP3EQFTVfmZKVqNHbrgK5PlZirffUsHOgDnakEzKidkQ88F5pExvGSw_9DjcOQ" x-show="activeSlide === 1"/>
+<img class="w-full h-full object-cover" data-alt="Side profile of vintage teak chair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrxWvnG4oc0cthaExxpxZ3iTvul-2w6zCgNL9HzhZMTsv27j4j43zGYP2LNNeT_DdZGHliAEM8N0M4CS5UC1sbfX6Ag0F-aoyiBWjL4msBQXhgowjcFxzqPaYY8XOAxN98mmaSh2Vtpfqfc49ozNE_WEzhx0DedeZRN4linwCtECTyA4NiPVszUiD7fr9NbTiFiMFyBhrWtaxIJkqdzRPlEnSZAj8LD6wgRhK9lysdin5v0-BlXHZtRKHJbC7gjLDGfc_XTF1SdH8z" x-show="activeSlide === 2"/>
+<img class="w-full h-full object-cover" data-alt="Full view of 1890 antique chair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUrTXUgxwNyPLX5F9freu8rTtM-qoazVvlmbkU5YvbThyDVUe9-AYamdM4FfYjsaGdkAV-oRKfavMJT8nbekbTm0F_Uj4I215rH3m19nwC8Dg84qWBrtKajeA659QUyeqhLvyZlhw5xStW3oKDsURxyGMe5LTNMwuMwq23qM7kOKZgYTJOmoGaepgQNaOZpMkBna54Zcc0_vu1shzE5Y7hnxYGCR_DB0gvXlAaMAY0X1Do4YRmpJoCBmTTEDhVBo_Yo_85MWpTPaPW" x-show="activeSlide === 3"/>
+</div>
+<!-- Indicators -->
+<div class="absolute bottom-6 left-0 right-0 flex justify-center gap-2">
+<template x-for="i in totalSlides">
+<button :class="activeSlide === i ? 'bg-primary w-6' : 'bg-primary/40 w-2'" @click="activeSlide = i" class="h-2 rounded-full transition-all duration-300"></button>
+</template>
+</div>
+<!-- Slide Nav -->
+<button @click="activeSlide = activeSlide &gt; 1 ? activeSlide - 1 : totalSlides" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 backdrop-blur-sm p-2 rounded-full text-white transition-all opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button @click="activeSlide = activeSlide &lt; totalSlides ? activeSlide + 1 : 1" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 backdrop-blur-sm p-2 rounded-full text-white transition-all opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Product Header -->
+<div class="p-6 bg-white dark:bg-zinc-900 shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-gold/20 text-primary text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded">Museum Grade</span>
+<span class="text-xs text-slate-500 font-medium">Ref ID: AH-1890-JPR</span>
+</div>
+<h1 class="text-3xl font-serif font-black text-primary leading-tight mb-2">Kursi Ukir Jepara 1890</h1>
+<div class="flex items-end justify-between mb-6">
+<div>
+<p class="text-primary text-2xl font-bold tracking-tight">Rp 12.500.000</p>
+<div class="flex items-center gap-2 mt-2">
+<div class="flex text-gold">
+<span class="material-symbols-outlined !text-lg">star</span>
+<span class="material-symbols-outlined !text-lg">star</span>
+<span class="material-symbols-outlined !text-lg">star</span>
+<span class="material-symbols-outlined !text-lg">star</span>
+<span class="material-symbols-outlined !text-lg">star_half</span>
+</div>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">4.9 (124 reviews)</span>
+</div>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-zinc-900 bg-primary/20 flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-zinc-900 bg-accent/20 flex items-center justify-center text-[10px] font-bold">AS</div>
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-zinc-900 bg-gold/20 flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+</div>
+<!-- Authenticity Card -->
+<div class="bg-background-light dark:bg-zinc-800 p-4 rounded-xl border border-gold/30 flex items-center gap-4">
+<div class="bg-gold p-2 rounded-lg text-white">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h4 class="font-bold text-sm text-primary">Certified Authentic</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400">Includes original Dutch colonial-era appraisal documentation.</p>
+</div>
+</div>
+</div>
+<!-- Story Section -->
+<section class="p-6">
+<h3 class="font-serif text-xl font-bold text-primary mb-4 border-b border-primary/10 pb-2">The Story</h3>
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm mb-4">
+                A masterpiece of late 19th-century craftsmanship, this chair originated from the royal workshops of Jepara during the height of the colonial era. Hand-carved from a single block of mature Jati Perhutani (teak), it features the signature "Lung-lungan" floral motif that defines classical Javanese aristocracy.
+            </p>
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
+                Each curve tells a story of survival; it was preserved within a private collection in Solo for over three generations before being acquired by Antique Heritage.
+            </p>
+</section>
+<!-- Specifications Grid -->
+<section class="p-6 bg-primary/5">
+<h3 class="font-serif text-xl font-bold text-primary mb-4 border-b border-primary/10 pb-2">Technical Details</h3>
+<div class="grid grid-cols-2 gap-y-4 gap-x-8">
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Material</p>
+<p class="text-sm font-semibold text-primary">Solid Aged Teak Wood</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Era</p>
+<p class="text-sm font-semibold text-primary">Circa 1890</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Origin</p>
+<p class="text-sm font-semibold text-primary">Jepara, Central Java</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Condition</p>
+<p class="text-sm font-semibold text-primary">Restored (Museum Quality)</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Weight</p>
+<p class="text-sm font-semibold text-primary">18.5 kg</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Finish</p>
+<p class="text-sm font-semibold text-primary">Natural Beeswax</p>
+</div>
+</div>
+</section>
+<!-- Ratings Detail -->
+<section class="p-6">
+<h3 class="font-serif text-xl font-bold text-primary mb-6">Collector Reviews</h3>
+<div class="flex flex-wrap gap-x-12 gap-y-6">
+<div class="flex flex-col gap-1">
+<p class="text-primary text-5xl font-black leading-tight">4.9</p>
+<div class="flex text-gold">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+</div>
+<div class="flex-1 min-w-[200px] space-y-2">
+<div class="flex items-center gap-3">
+<p class="text-xs font-bold w-3">5</p>
+<div class="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+</div>
+<p class="text-[10px] font-bold text-slate-500 w-8">92%</p>
+</div>
+<div class="flex items-center gap-3">
+<p class="text-xs font-bold w-3">4</p>
+<div class="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 5%"></div>
+</div>
+<p class="text-[10px] font-bold text-slate-500 w-8">5%</p>
+</div>
+<div class="flex items-center gap-3">
+<p class="text-xs font-bold w-3">3</p>
+<div class="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 3%"></div>
+</div>
+<p class="text-[10px] font-bold text-slate-500 w-8">3%</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Actions -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border-t border-primary/10 p-4 z-50">
+<div class="max-w-screen-md mx-auto flex gap-4">
+<button class="flex-1 flex items-center justify-center gap-2 border-2 border-primary text-primary font-bold py-3 rounded-xl hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined">shopping_cart</span>
+                Add to Cart
+            </button>
+<button class="flex-[1.5] bg-primary text-white font-bold py-3 rounded-xl hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all">
+                Buy Now
+            </button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#8b5a3e",
+                "accent": "#c8a27c",
+                "gold": "#d4af37",
+                "background-light": "#f7f3ef",
+                "background-dark": "#1e1814",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"],
+                "heading": ["Playfair Display", "serif"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<title>Antique Heritage - Shopping Cart</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center justify-between p-4 max-w-2xl mx-auto w-full">
+<button class="text-primary dark:text-accent p-1">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-heading text-2xl text-primary dark:text-accent">Antique Heritage</h1>
+<button class="text-primary dark:text-accent p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<main class="flex-1 max-w-2xl mx-auto w-full p-4 space-y-6">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-xl font-bold tracking-tight">Shopping Cart</h2>
+<button class="flex items-center gap-1 text-sm font-medium text-primary/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+                Clear All
+            </button>
+</div>
+<!-- Cart Items -->
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="flex gap-4 bg-white dark:bg-slate-900/50 p-4 rounded-xl border border-primary/5 shadow-sm">
+<div class="shrink-0">
+<div class="w-24 h-24 rounded-lg bg-cover bg-center bg-no-repeat bg-background-light" data-alt="Handcrafted antique wooden chair with intricate carvings" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDAH4O1JmvrjuzKZ_3BjJeCWM8geIWtWk8HR7l4NejBnVowgx_sLC_3e3mArkc8B5tMZyUINxQ_q2XII_h3G-X5d30tOZ9_JgiilTQDKqapG3vCGpn4kWvut2Da5R4LwTYB0udutWMGBGavuHIcpw-XRKGwrxEi6WnCu1UhQXZEmOwRbWow63MZdIzdNIsN0Nz9CFQw1DldeU2A6RX6o8ScDX2lxqiYyAGi5SrG6-gKcPntYlWjpuEXI-Eq4103yOIWQfyFYCk_iE_E")'></div>
+</div>
+<div class="flex flex-col flex-1 justify-between py-1">
+<div>
+<h3 class="font-heading text-lg leading-tight text-primary dark:text-accent">Kursi Ukir Jepara 1890</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Authentic teak wood, Victorian era style</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-bold text-primary dark:text-accent">$1,200.00</span>
+<div class="flex items-center border border-primary/20 rounded-full px-2 py-1 bg-background-light/50 dark:bg-background-dark/50">
+<button class="material-symbols-outlined text-lg leading-none p-1 text-primary">remove</button>
+<span class="px-3 font-semibold text-sm">1</span>
+<button class="material-symbols-outlined text-lg leading-none p-1 text-primary">add</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 bg-white dark:bg-slate-900/50 p-4 rounded-xl border border-primary/5 shadow-sm">
+<div class="shrink-0">
+<div class="w-24 h-24 rounded-lg bg-cover bg-center bg-no-repeat bg-background-light" data-alt="Dutch colonial era solid jati wood wardrobe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzdFAJAugu66gdRVq9QzrKUbbdrUtNpOu_6oDwnNRswaiM9wKcEr8XLi4EsYAq6jYIwLX18J98IDtLwj6UunQYKvqRmugTysb2UxFW2GcyhqsbnkMUgYq3MvW7OvLzc6KQaax_0URP60xoqrf9qmjJtZmEC_emZH353cYRcjT-wRWE0Ah7vBeWHlx8JHCz3mBThYseG7xfNTZL7tRtMpnQsomLtNbmuImYmk7wQI2Nc0X4Hf-LG6jaSzOFgB_es2s4tsA7axO_Mibe")'></div>
+</div>
+<div class="flex flex-col flex-1 justify-between py-1">
+<div>
+<h3 class="font-heading text-lg leading-tight text-primary dark:text-accent">Lemari Jati Kolonial</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Dutch colonial era, original brass handles</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-bold text-primary dark:text-accent">$3,500.00</span>
+<div class="flex items-center border border-primary/20 rounded-full px-2 py-1 bg-background-light/50 dark:bg-background-dark/50">
+<button class="material-symbols-outlined text-lg leading-none p-1 text-primary">remove</button>
+<span class="px-3 font-semibold text-sm">1</span>
+<button class="material-symbols-outlined text-lg leading-none p-1 text-primary">add</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary -->
+<div class="bg-primary/5 rounded-xl p-6 space-y-4 border border-primary/10">
+<h4 class="font-heading text-lg text-primary">Order Summary</h4>
+<div class="space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-400">Subtotal</span>
+<span class="font-medium">$4,700.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-400">Shipping</span>
+<span class="font-medium text-gold">Calculated at checkout</span>
+</div>
+<div class="flex justify-between text-sm border-b border-primary/10 pb-3">
+<span class="text-slate-600 dark:text-slate-400">Tax</span>
+<span class="font-medium">$0.00</span>
+</div>
+<div class="flex justify-between text-xl font-bold pt-1">
+<span class="text-primary">Total</span>
+<span class="text-primary">$4,700.00</span>
+</div>
+</div>
+</div>
+<!-- Checkout Button -->
+<div class="pt-4 pb-12">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg transition-transform active:scale-[0.98] flex items-center justify-center gap-2">
+<span>Proceed to Checkout</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<p class="text-center text-xs text-slate-400 mt-4 uppercase tracking-widest font-medium">Secured by Heritage Pay</p>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-primary/10 px-6 py-3 flex justify-between items-center max-w-2xl mx-auto">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Catalog</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">shopping_bag</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Cart</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Profile</span>
+</a>
+</nav>
+<style>
+        .fill-1 { font-variation-settings: 'FILL' 1; }
+    </style>
+</body></html>
