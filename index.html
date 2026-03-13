@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+		<title>Antique Heritage</title>
+		<script
+			defer
+			src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+		></script>
+		<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1"
+			rel="stylesheet"
+		/>
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						colors: { primary: "#8b5a3e", accent: "#c8a27c", secondary: "#d4af37" },
+					},
+				},
+			};
+		</script>
+		<style>
+			.fill-1 {
+				font-variation-settings: "FILL" 1;
+			}
+			.no-scrollbar::-webkit-scrollbar {
+				display: none;
+			}
+			.no-scrollbar {
+				-ms-overflow-style: none;
+				scrollbar-width: none;
+			}
+		</style>
+	</head>
+
+	<body
+		x-data="{ 
+            currentPage: 'home',
+            activeTab: 'wishlist',
+            // Data Produk Terbaru
+            latestProducts: [
+                { id: 101, name: 'Kursi Jati Jati Tua', price: 12500000, img: 'https://images.unsplash.com/photo-1581428982868-e410dd047a90?w=400' },
+                { id: 102, name: 'Meja Rias Victorian', price: 8700000, img: 'https://images.unsplash.com/photo-1567016432779-094069958ea5?w=400' },
+                { id: 103, name: 'Lampu Gantung Klasik', price: 3450000, img: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=400' },
+                { id: 104, name: 'Lemari Antik Belanda', price: 21000000, img: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400' }
+            ],
+            // Data Wishlist
+            wishlistItems: [
+                { id: 1, name: 'Victorian Royal Vase', price: 1250000, category: 'Ceramics', img: 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=400' },
+                { id: 2, name: '18th Century Desk', price: 4800000, category: 'Furniture', img: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400' }
+            ],
+            // Data Keranjang
+            items: [],
+            formatIDR(val) {
+                return 'Rp ' + val.toLocaleString('id-ID');
+            },
+            get subtotal() {
+                return this.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            },
+            addToCart(product) {
+                let found = this.items.find(i => i.id === product.id);
+                if (found) { found.qty++; } 
+                else { this.items.push({ ...product, qty: 1, desc: 'Original Heritage Item' }); }
+                this.currentPage = 'cart';
+            }
+        }"
+		class="bg-slate-50 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 min-h-screen flex flex-col"
+	>
+		<header
+			x-show="currentPage !== 'home'"
+			class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-orange-900/10"
+		>
+			<div class="flex items-center justify-between p-4 max-w-2xl mx-auto w-full">
+				<button @click="currentPage = 'home'" class="p-1 text-primary">
+					<span class="material-symbols-outlined">arrow_back</span>
+				</button>
+				<h1 class="text-xl font-bold text-primary">Antique Heritage</h1>
+				<div class="w-8"></div>
+			</div>
+		</header>
+
+		<main
+			class="flex-1 max-w-2xl mx-auto w-full pb-24 relative overflow-x-hidden"
+		>
+			<div x-show="currentPage === 'home'" x-transition>
+				<header
+					class="bg-white/95 dark:bg-slate-900/95 border-b border-primary/10 px-4 py-3 flex items-center justify-between"
+				>
+					<button class="p-2 text-primary">
+						<span class="material-symbols-outlined">menu</span>
+					</button>
+					<h1 class="font-serif text-xl font-bold text-primary tracking-tight">
+						Antique Heritage
+					</h1>
+					<button @click="currentPage = 'cart'" class="p-2 text-primary relative">
+						<span class="material-symbols-outlined">shopping_cart</span>
+						<span
+							class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white"
+							x-text="items.length"
+						></span>
+					</button>
+				</header>
+
+				<div class="px-4 py-3">
+					<div class="relative">
+						<span
+							class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary/60"
+							>search</span
+						>
+						<input
+							class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 rounded-xl text-sm border-none shadow-sm"
+							placeholder="Cari barang antik..."
+							type="text"
+						/>
+					</div>
+				</div>
+
+				<div class="px-4 py-2">
+					<div
+						class="relative overflow-hidden rounded-xl aspect-[16/9] bg-primary/10"
+					>
+						<img
+							class="absolute inset-0 w-full h-full object-cover"
+							src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=800"
+						/>
+						<div class="absolute inset-0 bg-black/40 z-10"></div>
+						<div class="relative z-20 h-full flex flex-col justify-center px-6">
+							<span class="text-secondary text-xs font-bold uppercase mb-2"
+								>Koleksi Eksklusif</span
+							>
+							<h2 class="text-2xl text-white font-bold mb-4">Kemewahan Klasik</h2>
+							<button
+								class="w-fit px-5 py-2 bg-primary text-white text-sm font-semibold rounded shadow-lg"
+							>
+								Lihat Koleksi
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="px-4 py-6">
+					<h3 class="font-bold mb-4">Produk Terbaru</h3>
+					<div class="grid grid-cols-2 gap-4">
+						<template x-for="product in latestProducts" :key="product.id">
+							<div
+								class="bg-white dark:bg-slate-900 p-2 rounded-xl shadow-sm border border-primary/5"
+							>
+								<div class="aspect-square rounded-lg overflow-hidden bg-slate-100">
+									<img
+										:src="product.img"
+										class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+									/>
+								</div>
+								<div class="mt-2">
+									<p class="text-[10px] font-bold uppercase text-accent mb-1">
+										Authentic
+									</p>
+									<p class="text-xs font-bold truncate" x-text="product.name"></p>
+									<p
+										class="text-primary font-bold text-sm"
+										x-text="formatIDR(product.price)"
+									></p>
+									<button
+										@click="addToCart(product)"
+										class="mt-2 w-full py-1 text-[10px] bg-primary/10 text-primary font-bold rounded-lg uppercase"
+									>
+										Tambah
+									</button>
+								</div>
+							</div>
+						</template>
+					</div>
+				</div>
+			</div>
+
+			<div x-show="currentPage === 'wishlist'" x-transition class="p-4">
+				<div class="flex items-center justify-between mb-6">
+					<h2 class="text-xl font-bold">Your Catalog</h2>
+					<div class="flex bg-slate-200 dark:bg-slate-800 p-1 rounded-lg">
+						<button
+							@click="activeTab = 'wishlist'"
+							:class="activeTab === 'wishlist' ? 'bg-white dark:bg-slate-700 shadow-sm' : 'text-slate-500'"
+							class="px-3 py-1 text-[10px] font-bold rounded-md transition-all uppercase"
+						>
+							Wishlist
+						</button>
+						<button
+							@click="activeTab = 'categories'"
+							:class="activeTab === 'categories' ? 'bg-white dark:bg-slate-700 shadow-sm' : 'text-slate-500'"
+							class="px-3 py-1 text-[10px] font-bold rounded-md transition-all uppercase"
+						>
+							Categories
+						</button>
+					</div>
+				</div>
+
+				<div x-show="activeTab === 'wishlist'" class="grid grid-cols-2 gap-4">
+					<template x-for="item in wishlistItems" :key="item.id">
+						<div
+							class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border border-primary/5"
+						>
+							<div class="aspect-[4/5] overflow-hidden relative">
+								<img :src="item.img" class="w-full h-full object-cover" />
+								<button
+									class="absolute top-2 right-2 p-1.5 bg-white/90 rounded-full text-primary shadow-sm"
+								>
+									<span class="material-symbols-outlined text-lg fill-1">favorite</span>
+								</button>
+							</div>
+							<div class="p-3">
+								<p
+									class="text-[10px] text-primary/60 font-medium uppercase"
+									x-text="item.category"
+								></p>
+								<h3
+									class="font-serif text-sm font-bold leading-tight mb-1"
+									x-text="item.name"
+								></h3>
+								<p
+									class="text-primary font-bold text-sm"
+									x-text="formatIDR(item.price)"
+								></p>
+							</div>
+						</div>
+					</template>
+				</div>
+
+				<div x-show="activeTab === 'categories'" class="space-y-3">
+					<div class="relative h-28 rounded-xl overflow-hidden group">
+						<img
+							class="w-full h-full object-cover"
+							src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600"
+						/>
+						<div class="absolute inset-0 bg-black/40 flex items-center px-6">
+							<h3 class="text-white font-serif text-xl">Fine Furniture</h3>
+						</div>
+					</div>
+					<div class="relative h-28 rounded-xl overflow-hidden group">
+						<img
+							class="w-full h-full object-cover"
+							src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600"
+						/>
+						<div class="absolute inset-0 bg-black/40 flex items-center px-6">
+							<h3 class="text-white font-serif text-xl">Estate Jewelry</h3>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div x-show="currentPage === 'cart'" x-transition class="p-4 space-y-6">
+				<h2 class="text-xl font-bold tracking-tight">Shopping Cart</h2>
+				<div class="space-y-4">
+					<template x-for="(item, index) in items" :key="item.id">
+						<div
+							class="flex gap-4 bg-white dark:bg-slate-900/50 p-4 rounded-xl border border-primary/5 shadow-sm"
+						>
+							<img :src="item.img" class="w-24 h-24 rounded-lg object-cover" />
+							<div class="flex flex-col flex-1 justify-between">
+								<h3 class="font-bold text-primary" x-text="item.name"></h3>
+								<div class="flex items-center justify-between">
+									<span
+										class="font-bold text-primary"
+										x-text="formatIDR(item.price * item.qty)"
+									></span>
+									<div class="flex items-center border rounded-full px-2">
+										<button
+											@click="item.qty > 1 ? item.qty-- : items.splice(index, 1)"
+											class="material-symbols-outlined text-sm p-1"
+										>
+											remove
+										</button>
+										<span class="px-2 font-bold text-sm" x-text="item.qty"></span>
+										<button
+											@click="item.qty++"
+											class="material-symbols-outlined text-sm p-1"
+										>
+											add
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</template>
+					<template x-if="items.length === 0">
+						<div class="text-center py-12 text-slate-400">Keranjang Kosong</div>
+					</template>
+				</div>
+				<div
+					class="bg-primary/5 rounded-xl p-6 border border-primary/10"
+					x-show="items.length > 0"
+				>
+					<div class="flex justify-between text-lg font-bold text-primary">
+						<span>Total</span><span x-text="formatIDR(subtotal)"></span>
+					</div>
+					<button
+						class="w-full bg-primary text-white font-bold py-3 rounded-xl mt-4"
+					>
+						Checkout
+					</button>
+				</div>
+			</div>
+		</main>
+
+		<nav
+			class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-primary/10 px-6 py-3 flex justify-between items-center max-w-2xl mx-auto z-[60]"
+		>
+			<button
+				@click="currentPage = 'home'"
+				:class="currentPage === 'home' ? 'text-primary' : 'text-slate-400'"
+				class="flex flex-col items-center gap-1"
+			>
+				<span
+					class="material-symbols-outlined"
+					:class="currentPage === 'home' && 'fill-1'"
+					>home</span
+				>
+				<span class="text-[10px] font-bold uppercase">Home</span>
+			</button>
+			<button
+				@click="currentPage = 'wishlist'"
+				:class="currentPage === 'wishlist' ? 'text-primary' : 'text-slate-400'"
+				class="flex flex-col items-center gap-1"
+			>
+				<span
+					class="material-symbols-outlined"
+					:class="currentPage === 'wishlist' && 'fill-1'"
+					>explore</span
+				>
+				<span class="text-[10px] font-bold uppercase">Catalog</span>
+			</button>
+			<button
+				@click="currentPage = 'cart'"
+				:class="currentPage === 'cart' ? 'text-primary' : 'text-slate-400'"
+				class="flex flex-col items-center gap-1"
+			>
+				<span
+					class="material-symbols-outlined"
+					:class="currentPage === 'cart' && 'fill-1'"
+					>shopping_bag</span
+				>
+				<span class="text-[10px] font-bold uppercase">Cart</span>
+			</button>
+			<button
+				@click="currentPage = 'profile'"
+				:class="currentPage === 'profile' ? 'text-primary' : 'text-slate-400'"
+				class="flex flex-col items-center gap-1"
+			>
+				<span
+					class="material-symbols-outlined"
+					:class="currentPage === 'profile' && 'fill-1'"
+					>person</span
+				>
+				<span class="text-[10px] font-bold uppercase">Profile</span>
+			</button>
+		</nav>
+	</body>
+</html>
